@@ -5,13 +5,39 @@ Change history
 2.20.0
 ======
 
-*Unreleased*
+*December 8, 2026*
+
+**Bugfixes**
+
+* [:open-klant:`614`] Fix several issues in the V1 to V2 migration commands:
+
+  * ``migrate_to_v2_phonenumbers`` now skips (and logs) klanten with an unknown ``soortPartij``
+    instead of crashing
+  * the migration client no longer fails when the API returns a non-object response on create
+  * duplicate dummy migration tokens are cleaned up correctly
+* Explicitly define the ``referentie`` field of ``DigitaalAdres``, so that a ``PUT`` request
+  without ``referentie`` does not reset it to its default after the upgrade to
+  ``djangorestframework`` 3.18.3 (see :open-klant:`538`)
 
 **Project maintenance**
 
 * [:open-api-framework:`236`] Upgrade postgres support in CI
     * Drop support for postgres 14 (EOL)
     * Add support for postgres 18
+* [:open-api-framework:`237`] Rely on the structlog machinery from ``maykin-common``
+* [:open-klant:`614`] Add type checking with pyright
+* Upgrade python dependencies
+
+    * ``django`` to 5.2.19
+    * ``djangorestframework`` to 3.18.3
+    * ``maykin-common`` to 0.23.0
+    * ``maykin-2fa`` to 3.0.0
+    * ``django-two-factor-auth`` to 1.18.1
+    * ``django-otp`` to 1.7.5
+    * ``opentelemetry-*`` to 1.45.2 / 0.66b2
+    * ``tornado`` to 6.6.2
+    * ``dnspython`` to 2.9.2
+    * ``packaging`` to 26.4
 
 2.19.2
 ======

@@ -32,7 +32,7 @@ asn1crypto==1.5.1
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   webauthn
-astroid==3.2.4
+astroid==4.4.0
     # via pylint
 attrs==23.2.0
     # via
@@ -354,7 +354,7 @@ djangorestframework-inclusions==1.2.0
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
-dnspython==2.9.1
+dnspython==2.9.2
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -655,7 +655,7 @@ oyaml==1.0
     #   -c requirements/base.txt
     #   -r requirements/base.txt
     #   commonground-api-common
-packaging==25.0
+packaging==26.4
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
@@ -664,7 +664,7 @@ packaging==25.0
     #   sphinx
 pep8==1.7.1
     # via -r requirements/test-tools.in
-platformdirs==4.3.8
+platformdirs==4.14.9
     # via pylint
 prometheus-client==0.20.0
     # via
@@ -732,7 +732,7 @@ pyjwt==2.15.1
     #   commonground-api-common
     #   mozilla-django-oidc
     #   zgw-consumers
-pylint==3.2.6
+pylint==4.1.5
     # via -r requirements/test-tools.in
 pyopenssl==26.4.0
     # via
@@ -874,7 +874,7 @@ snowballstemmer==2.2.0
     # via sphinx
 sortedcontainers==2.4.0
     # via hypothesis
-soupsieve==2.9.2
+soupsieve==4.1.4
     # via beautifulsoup4
 sphinx==9.1.0
     # via
@@ -917,7 +917,7 @@ tblib==3.0.0
     # via -r requirements/test-tools.in
 tomlkit==0.13.0
     # via pylint
-tornado==6.6
+tornado==6.6.2
     # via
     #   -c requirements/base.txt
     #   -r requirements/base.txt
