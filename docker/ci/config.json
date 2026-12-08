@@ -5,12 +5,12 @@
             "tag": "latest"
         },
         {
-            "gitRef": "2.19.2",
-            "tag": "2.19.2"
+            "gitRef": "2.20.0",
+            "tag": "2.20.0"
         },
         {
-            "gitRef": "2.18.0",
-            "tag": "2.18.0"
+            "gitRef": "2.19.2",
+            "tag": "2.19.2"
         }
     ],
     "dockerOrg": "maykinmedia",

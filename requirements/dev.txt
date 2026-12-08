@@ -37,7 +37,7 @@ asn1crypto==1.5.1
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   webauthn
-astroid==3.2.4
+astroid==4.4.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -76,7 +76,7 @@ boltons==24.0.0
     #   -r requirements/ci.txt
     #   face
     #   glom
-bracex==2.6
+bracex==3.2.4
     # via wcmatch
 build==1.2.2.post1
     # via pip-tools
@@ -180,7 +180,7 @@ dill==0.3.8
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   pylint
-distlib==0.3.9
+distlib==0.4.4
     # via virtualenv
 django==5.2.19
     # via
@@ -412,7 +412,7 @@ djangorestframework-inclusions==1.2.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-dnspython==2.9.1
+dnspython==2.9.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -466,7 +466,7 @@ faker==37.1.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   factory-boy
-filelock==4.2.6
+filelock==4.3.3
     # via
     #   python-discovery
     #   virtualenv
@@ -762,7 +762,7 @@ oyaml==1.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   commonground-api-common
-packaging==25.0
+packaging==26.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -780,7 +780,7 @@ pip==26.2.1
     # via pip-tools
 pip-tools==7.4.1
     # via -r requirements/dev.in
-platformdirs==4.3.8
+platformdirs==4.14.9
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -861,7 +861,7 @@ pyjwt==2.15.1
     #   commonground-api-common
     #   mozilla-django-oidc
     #   zgw-consumers
-pylint==3.2.6
+pylint==4.1.5
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -1039,7 +1039,7 @@ sortedcontainers==2.4.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   hypothesis
-soupsieve==2.9.2
+soupsieve==4.1.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -1119,7 +1119,7 @@ tomlkit==0.13.0
     #   -r requirements/ci.txt
     #   bump-my-version
     #   pylint
-tornado==6.6
+tornado==6.6.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -1182,14 +1182,14 @@ vine==5.1.0
     #   amqp
     #   celery
     #   kombu
-virtualenv==21.14.5
+virtualenv==21.16.0
     # via pre-commit
 waitress==3.0.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   webtest
-wcmatch==10.1
+wcmatch==13.0
     # via bump-my-version
 wcwidth==0.2.13
     # via
