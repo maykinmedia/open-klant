@@ -209,7 +209,7 @@ djangorestframework-gis==1.0
     # via open-api-framework
 djangorestframework-inclusions==1.2.0
     # via open-api-framework
-dnspython==2.9.1
+dnspython==2.9.2
     # via django-health-check
 docutils==0.21.2
     # via django-setup-configuration
@@ -365,7 +365,7 @@ orderedmultidict==1.0.1
     # via furl
 oyaml==1.0
     # via commonground-api-common
-packaging==25.0
+packaging==26.4
     # via
     #   django-csp
     #   opentelemetry-instrumentation
@@ -480,7 +480,7 @@ structlog==25.4.0
     #   maykin-common
     #   notifications-api-common
     #   open-api-framework
-tornado==6.6
+tornado==6.6.2
     # via flower
 typer==0.21.1
     # via maykin-common
