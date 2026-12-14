@@ -2301,7 +2301,8 @@ class MaakKlantcontactEndpointTests(APITestCase):
         data = response.json()
 
         self.assertEqual(
-            list(data.keys()), ["klantcontact", "betrokkene", "onderwerpobject"]
+            list(data.keys()),
+            ["klantcontact", "betrokkene", "onderwerpobject", "bijlagen"],
         )
 
         with self.subTest("Klantcontact response data is correct"):
@@ -2506,7 +2507,8 @@ class MaakKlantcontactEndpointTests(APITestCase):
         data = response.json()
 
         self.assertEqual(
-            list(data.keys()), ["klantcontact", "betrokkene", "onderwerpobject"]
+            list(data.keys()),
+            ["klantcontact", "betrokkene", "onderwerpobject", "bijlagen"],
         )
 
         with self.subTest("Klantcontact is linked to Betrokkene"):
@@ -2569,7 +2571,8 @@ class MaakKlantcontactEndpointTests(APITestCase):
         data = response.json()
 
         self.assertEqual(
-            list(data.keys()), ["klantcontact", "betrokkene", "onderwerpobject"]
+            list(data.keys()),
+            ["klantcontact", "betrokkene", "onderwerpobject", "bijlagen"],
         )
 
         with self.subTest("Klantcontact is linked to Betrokkene"):
@@ -2662,7 +2665,8 @@ class MaakKlantcontactEndpointTests(APITestCase):
         data = response.json()
 
         self.assertEqual(
-            list(data.keys()), ["klantcontact", "betrokkene", "onderwerpobject"]
+            list(data.keys()),
+            ["klantcontact", "betrokkene", "onderwerpobject", "bijlagen"],
         )
 
         with self.subTest("Klantcontact is linked to Betrokkene"):
@@ -2729,7 +2733,8 @@ class MaakKlantcontactEndpointTests(APITestCase):
         data = response.json()
 
         self.assertEqual(
-            list(data.keys()), ["klantcontact", "betrokkene", "onderwerpobject"]
+            list(data.keys()),
+            ["klantcontact", "betrokkene", "onderwerpobject", "bijlagen"],
         )
 
         with self.subTest("Klantcontact is linked to Betrokkene"):
@@ -2785,7 +2790,8 @@ class MaakKlantcontactEndpointTests(APITestCase):
         data = response.json()
 
         self.assertEqual(
-            list(data.keys()), ["klantcontact", "betrokkene", "onderwerpobject"]
+            list(data.keys()),
+            ["klantcontact", "betrokkene", "onderwerpobject", "bijlagen"],
         )
 
         with self.subTest("Klantcontact response data is correct"):
@@ -2870,3 +2876,74 @@ class MaakKlantcontactEndpointTests(APITestCase):
             self.assertEqual(
                 response.json()["klantcontact"]["metadata"]["Betreft"], "123"
             )
+
+    def test_create_with_bijlagen(self):
+        identificatoren = [
+            {
+                "objectId": object_id,
+                "codeObjecttype": "DOCUMENT",
+                "codeRegister": "open-zaak",
+                "codeSoortObjectId": "uuid",
+            }
+            for object_id in ("1", "2")
+        ]
+        post_data = {
+            "klantcontact": KlantContactDataFactory.create(),
+            "bijlagen": [{"bijlageidentificator": i} for i in identificatoren],
+        }
+
+        response = self.client.post(self.url, post_data)
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+
+        data = response.json()
+        klantcontact = Klantcontact.objects.get()
+
+        self.assertEqual(klantcontact.bijlage_set.count(), 2)
+        self.assertEqual(
+            [b["bijlageidentificator"] for b in data["bijlagen"]], identificatoren
+        )
+        self.assertEqual(len(data["klantcontact"]["omvatteBijlagen"]), 2)
+
+    def test_create_with_empty_bijlagen(self):
+        post_data = {
+            "klantcontact": KlantContactDataFactory.create(),
+            "bijlagen": [],
+        }
+
+        response = self.client.post(self.url, post_data)
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+        self.assertEqual(response.json()["bijlagen"], [])
+
+    def test_create_bijlage_validation_error(self):
+        post_data = {
+            "klantcontact": KlantContactDataFactory.create(),
+            "bijlagen": [{"bijlageidentificator": {"objectId": "a" * 201}}],
+        }
+
+        response = self.client.post(self.url, post_data)
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertFalse(Klantcontact.objects.exists())
+
+    def test_create_ignores_was_bijlage_van_klantcontact(self):
+        other = KlantcontactFactory.create()
+        post_data = {
+            "klantcontact": KlantContactDataFactory.create(),
+            "bijlagen": [
+                {
+                    "wasBijlageVanKlantcontact": {"uuid": str(other.uuid)},
+                    "bijlageidentificator": {"objectId": "1"},
+                }
+            ],
+        }
+
+        response = self.client.post(self.url, post_data)
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+        self.assertEqual(other.bijlage_set.count(), 0)
+        self.assertEqual(
+            response.json()["bijlagen"][0]["wasBijlageVanKlantcontact"]["uuid"],
+            response.json()["klantcontact"]["uuid"],
+        )
