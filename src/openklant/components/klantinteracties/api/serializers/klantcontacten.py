@@ -594,10 +594,18 @@ class OnderwerpobjectKlantcontactReadOnlySerializer(OnderwerpobjectSerializer):
         self.fields["klantcontact"].read_only = True
 
 
+class BijlageKlantcontactReadOnlySerializer(BijlageSerializer):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields["was_bijlage_van_klantcontact"].read_only = True
+
+
 class MaakKlantcontactSerializer(serializers.Serializer):
     klantcontact = KlantcontactSerializer()
     betrokkene = BetrokkeneKlantcontactReadOnlySerializer(required=False)
     onderwerpobject = OnderwerpobjectKlantcontactReadOnlySerializer(required=False)
+    bijlagen = BijlageKlantcontactReadOnlySerializer(many=True, required=False)
 
     @transaction.atomic
     def create(self, validated_data):
@@ -628,8 +636,18 @@ class MaakKlantcontactSerializer(serializers.Serializer):
             onderwerpobject_serializer.is_valid()
             onderwerpobject = onderwerpobject_serializer.save()
 
+        bijlagen = []
+        for bijlage_data in validated_data.pop("bijlagen", []):
+            bijlage_data["was_bijlage_van_klantcontact"] = {
+                "uuid": str(klantcontact.uuid)
+            }
+            bijlage_serializer = BijlageSerializer(data=bijlage_data)
+            bijlage_serializer.is_valid(raise_exception=True)
+            bijlagen.append(bijlage_serializer.save())
+
         return {
             "klantcontact": klantcontact,
             "betrokkene": betrokkene,
             "onderwerpobject": onderwerpobject,
+            "bijlagen": bijlagen,
         }
