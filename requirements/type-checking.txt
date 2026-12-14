@@ -35,7 +35,7 @@ asn1crypto==1.5.1
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   webauthn
-astroid==3.2.4
+astroid==4.4.0
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -394,7 +394,7 @@ djangorestframework-inclusions==1.2.0
     #   -r requirements/ci.txt
 djangorestframework-stubs==3.18.1
     # via -r requirements/type-checking.in
-dnspython==2.9.1
+dnspython==2.9.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -722,7 +722,7 @@ oyaml==1.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   commonground-api-common
-packaging==25.0
+packaging==26.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -733,7 +733,7 @@ pep8==1.7.1
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
-platformdirs==4.3.8
+platformdirs==4.14.9
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -804,7 +804,7 @@ pyjwt==2.15.1
     #   commonground-api-common
     #   mozilla-django-oidc
     #   zgw-consumers
-pylint==3.2.6
+pylint==4.1.5
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -965,7 +965,7 @@ sortedcontainers==2.4.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   hypothesis
-soupsieve==2.9.2
+soupsieve==4.1.4
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
@@ -1042,7 +1042,7 @@ tomlkit==0.13.0
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
     #   pylint
-tornado==6.6
+tornado==6.6.2
     # via
     #   -c requirements/ci.txt
     #   -r requirements/ci.txt
