@@ -1,0 +1,28 @@
+name: Add triage issues to project board
+
+# The issue templates list the board under `projects:`, but GitHub only honours that
+# when the person opening the issue can write to the board. Outside reporters' issues
+# get the "triage" label and stay off the board, so add them here.
+
+on:
+  issues:
+    types:
+      - opened
+
+permissions: {}
+
+jobs:
+  add-to-project:
+    name: Add issue to project board
+    runs-on: ubuntu-latest
+    # holds ADD_TO_PROJECT_TOKEN; limited to master, so workflows on other branches
+    # can't read the token
+    environment:
+      name: project-board
+      deployment: false
+    steps:
+      - uses: actions/add-to-project@f2c1f1fa649a891be84948ea89b5dfba1526ef05  # v2.0.1
+        with:
+          project-url: https://github.com/orgs/maykinmedia/projects/15
+          github-token: ${{ secrets.ADD_TO_PROJECT_TOKEN }}
+          labeled: triage
