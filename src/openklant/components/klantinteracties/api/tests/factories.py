@@ -67,3 +67,14 @@ class OnderwerpObjectDataFactory(factory.DictFactory):
     onderwerpobjectidentificator = factory.SubFactory(
         OnderwerpObjectIdentificatorDataFactory
     )
+
+
+class BijlageIdentificatorDataFactory(factory.DictFactory):
+    objectId = "objectId"
+    codeObjecttype = "codeObjecttype"
+    codeRegister = "codeRegister"
+    codeSoortObjectId = "codeSoortObjectId"
+
+
+class BijlageDataFactory(factory.DictFactory):
+    bijlageidentificator = factory.SubFactory(BijlageIdentificatorDataFactory)
