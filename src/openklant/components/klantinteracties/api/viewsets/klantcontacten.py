@@ -794,8 +794,8 @@ class MaakKlantcontactViewSet(
     MultipleNotificationCreateMixin, mixins.CreateModelMixin, viewsets.GenericViewSet
 ):
     """
-    Endpoint om in één request een Klantcontact met een Betrokkene en een OnderwerpObject
-    aan te maken. De aangemaakte objecten worden automatisch aan elkaar gekoppeld.
+    Endpoint om in één request een Klantcontact met een Betrokkene, een OnderwerpObject en Bijlagen aan te maken.
+    De aangemaakte objecten worden automatisch aan elkaar gekoppeld.
     """
 
     serializer_class = MaakKlantcontactSerializer
@@ -828,4 +828,5 @@ class MaakKlantcontactViewSet(
             token_application=token_auth.application,
             betrokkene_uuid=str(betrokkene.uuid) if betrokkene else None,
             onderwerpobject_uuid=str(onderwerpobject.uuid) if onderwerpobject else None,
+            bijlage_uuids=[str(bijlage.uuid) for bijlage in result["bijlagen"]],
         )

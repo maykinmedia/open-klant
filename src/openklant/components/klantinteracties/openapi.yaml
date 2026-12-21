@@ -4590,6 +4590,41 @@ components:
           description: 'Naam van de eigenschap die het object identificeert, bijvoorbeeld:
             ''uuid''.'
           maxLength: 200
+    BijlageKlantcontactReadOnly:
+      type: object
+      description: |-
+        Set gegevensgroepdata from validated nested data.
+
+        Usage: include the mixin on the ModelSerializer that has gegevensgroepen.
+      properties:
+        uuid:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Unieke (technische) identificatiecode van het inhoudsdeel.
+        url:
+          type: string
+          format: uri
+          readOnly: true
+          description: De unieke URL van dit klantcontact binnen deze API.
+          minLength: 1
+          maxLength: 1000
+        wasBijlageVanKlantcontact:
+          allOf:
+          - $ref: '#/components/schemas/KlantcontactForeignKey'
+          readOnly: true
+          nullable: true
+          description: '''Klantcontact'' omvatte ''Bijlage'''
+        bijlageidentificator:
+          allOf:
+          - $ref: '#/components/schemas/BijlageIdentificator'
+          nullable: true
+          description: Gegevens die een inhoudsobject in een extern register uniek
+            identificeren.
+      required:
+      - url
+      - uuid
+      - wasBijlageVanKlantcontact
     Categorie:
       type: object
       description: 'Let op: Dit endpoint is EXPERIMENTEEL.'
@@ -5279,6 +5314,10 @@ components:
           $ref: '#/components/schemas/BetrokkeneKlantcontactReadOnly'
         onderwerpobject:
           $ref: '#/components/schemas/OnderwerpobjectKlantcontactReadOnly'
+        bijlagen:
+          type: array
+          items:
+            $ref: '#/components/schemas/BijlageKlantcontactReadOnly'
       required:
       - klantcontact
     Medewerker:
